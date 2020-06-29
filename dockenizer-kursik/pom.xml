@@ -15,11 +15,12 @@
         <relativePath/>
     </parent>
     <properties>
-        <java.version>9</java.version>
+        <java.version>11</java.version>
         <project.encoding>UTF-8</project.encoding>
         <project.build.sourceEncoding>${project.encoding}</project.build.sourceEncoding>
         <project.reporting.outputEncoding>${project.encoding}</project.reporting.outputEncoding>
         <maven.compiler.version>3.7.0</maven.compiler.version>
+        <docker.maven.plugin.version>0.31.0</docker.maven.plugin.version>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -46,6 +47,7 @@
                     <target>${java.version}</target>
                     <encoding>${project.encoding}</encoding>
                     <fork>true</fork>
+                    <executable>${JAVA_11_HOME}/bin/javac</executable>
                 </configuration>
             </plugin>
         </plugins>
