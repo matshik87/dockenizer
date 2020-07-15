@@ -54,5 +54,6 @@
     </build>
     <modules>
         <module>docker-mongo-part1</module>
+        <module>page-project</module>
     </modules>
 </project>
