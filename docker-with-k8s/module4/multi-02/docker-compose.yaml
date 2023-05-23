@@ -13,7 +13,20 @@ services:
     networks:
       - goals-net
 
-  #  fontend:
+  fontend:
+    build:
+      context: frontend/
+    restart: always
+    container_name: goals-frontend
+    ports:
+      - "3000:3000"
+    networks:
+      - goals-net
+    volumes:
+      - ./frontend/src:/app/src
+    depends_on:
+      - backend
+
   backend:
     build:
       context: backend/
