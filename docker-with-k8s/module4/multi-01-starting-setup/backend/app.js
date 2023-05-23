@@ -84,7 +84,7 @@ app.delete('/goals/:id', async (req, res) => {
 });
 
 mongoose.connect(
-  'mongodb://app:passwd@mongo:27017/course-goals?authSource=admin&tls=false`',
+  `mongodb://${process.env.MONGO_USERNAME}:${process.env.MONGO_PASSWORD}@${process.env.MONGO_HOST}:${process.env.MONGO_PORT}/${process.env.MONGO_DB}?authSource=admin&tls=false`,
   {
     useNewUrlParser: true,
     useUnifiedTopology: true,
