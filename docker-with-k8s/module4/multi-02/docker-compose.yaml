@@ -1,0 +1,26 @@
+version: "3.8"
+services:
+  mongodb:
+    image: "mongo:4.2"
+    restart: always
+    container_name: mongo
+    #    ports:
+    #      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    env_file:
+      - env/mongo.env
+    networks:
+      - goals-net
+
+#  fontend:
+#  backend:
+volumes:
+  mongo_data:
+    external: false
+    name: mongo-data
+
+networks:
+  goals-net:
+    external: false
+    name: goals-network
