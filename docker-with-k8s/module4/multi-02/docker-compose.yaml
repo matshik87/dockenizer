@@ -13,12 +13,31 @@ services:
     networks:
       - goals-net
 
-#  fontend:
-#  backend:
+  #  fontend:
+  backend:
+    build:
+      context: backend/
+    container_name: goals-server
+    ports:
+      - "80:80"
+    volumes:
+      - logs_data:/app/logs
+      - /app/node_modules
+      - ./backend:/app
+    env_file:
+      - env/backend.env
+    networks:
+      - goals-net
+    depends_on:
+      - mongodb
+
 volumes:
   mongo_data:
     external: false
     name: mongo-data
+  logs_data:
+    external: false
+    name: backend-logs
 
 networks:
   goals-net:
