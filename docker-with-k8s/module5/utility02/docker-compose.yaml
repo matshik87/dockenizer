@@ -1,0 +1,14 @@
+version: "3.9"
+services:
+  npm:
+    build:
+      context: .
+    stdin_open: true
+    tty: true
+    volumes:
+      - npm-volume:/app
+
+volumes:
+  npm-volume:
+    external: false
+    name: npm-volume
