@@ -1,3 +1,4 @@
 **/.idea/
 **/target/
 **/*.iml
+docker-with-k8s/module6/laravel-01-added-nginx/src
