@@ -45,8 +45,24 @@ services:
       - ./src:/var/www/html
     networks:
       - app_network
-    # artisan:
-  # npm:
+
+  artisan:
+    build:
+      context: dockerfiles
+      dockerfile: php.dockerfile
+    image: server/artisan
+    volumes:
+      - ./src:/var/www/html
+    entrypoint: [ "php", "/var/www/html/artisan" ]
+    networks:
+      - app_network
+
+  npm:
+    image: node:14
+    working_dir: /var/www/html
+    entrypoint: ["npm"]
+    volumes:
+      - ./src:/var/www/html
 
 networks:
   app_network:
