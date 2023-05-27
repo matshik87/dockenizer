@@ -15,10 +15,16 @@ services:
     volumes:
       - src:/var/www/html:delegated
   mysql:
-   image: mysql:5.7
-   env_file:
-     - envs/mysql.env
+    image: mysql:5.7
+    env_file:
+      - envs/mysql.env
 
-  # composer:
-  # artisan:
+  composer:
+    container_name: composer
+    build:
+      context: dockerfiles
+      dockerfile: composer.dockerfile
+    volumes:
+      - src:/var/www/html
+    # artisan:
   # npm:
