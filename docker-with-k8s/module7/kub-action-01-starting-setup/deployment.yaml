@@ -16,4 +16,4 @@ spec:
     spec:
       containers:
         - name: second-node
-          image: kub-app:1.1
+          image: kub-app:1.2
