@@ -1,7 +1,10 @@
 version: "3"
 services:
   stories:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: kub-app-2:1.0
     volumes:
       - stories:/app/story
     ports:
