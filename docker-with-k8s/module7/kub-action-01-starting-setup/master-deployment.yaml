@@ -35,3 +35,9 @@ spec:
       containers:
         - name: second-node
           image: kub-app:1.2
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            periodSeconds: 10
+            initialDelaySeconds: 5
