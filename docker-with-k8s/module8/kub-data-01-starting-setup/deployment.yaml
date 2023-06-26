@@ -17,9 +17,9 @@ spec:
       containers:
         - name: story-app
           image: story-app:2.0
-#          livenessProbe:
-#            httpGet:
-#              path: /story
-#              port: 80
-#            periodSeconds: 10
-#            initialDelaySeconds: 5
+          volumeMounts:
+            - mountPath: /app/story
+              name: story-volume
+      volumes:
+        - name: story-volume
+          emptyDir: {}
