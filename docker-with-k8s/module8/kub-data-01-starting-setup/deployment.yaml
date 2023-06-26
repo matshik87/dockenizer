@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: story-app-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: story
+      env: test
+  template:
+    metadata:
+      labels:
+        app: story
+        env: test
+    spec:
+      containers:
+        - name: story-app
+          image: story-app:1.0
+          livenessProbe:
+            httpGet:
+              path: /story
+              port: 80
+            periodSeconds: 10
+            initialDelaySeconds: 5
