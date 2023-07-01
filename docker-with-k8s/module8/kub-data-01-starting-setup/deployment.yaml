@@ -22,9 +22,15 @@ spec:
               name: story-volume
           env:
             - name: STORY_DIR
-              value: 'story'
+              valueFrom:
+                configMapKeyRef:
+                  name: story-data-env
+                  key: directory
             - name: FILE_NAME
-              value: 'text.txt'
+              valueFrom:
+                configMapKeyRef:
+                  name: story-data-env
+                  key: file_name
       volumes:
         - name: story-volume
           persistentVolumeClaim:

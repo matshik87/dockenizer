@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: story-data-env
+data:
+  directory: 'story'
+  file_name: 'text.txt'
