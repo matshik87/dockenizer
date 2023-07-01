@@ -16,10 +16,15 @@ spec:
     spec:
       containers:
         - name: story-app
-          image: story-app:2.0
+          image: story-app:3.0
           volumeMounts:
             - mountPath: /app/story
               name: story-volume
+          env:
+            - name: STORY_DIR
+              value: 'story'
+            - name: FILE_NAME
+              value: 'text.txt'
       volumes:
         - name: story-volume
           persistentVolumeClaim:
