@@ -2,12 +2,15 @@ version: "3"
 services:
   auth:
     build: ./auth-api
+    image: auth-app:1.0
   users:
     build: ./users-api
-    ports: 
+    image: users-app:1.0
+    ports:
       - "8080:8080"
   tasks:
     build: ./tasks-api
+    image: tasks-app:1.0
     ports: 
       - "8000:8000"
     environment:
