@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: tasks-file-pv
+spec:
+  hostPath:
+    path: /data
+    type: DirectoryOrCreate
+  volumeMode: Filesystem
+  storageClassName: standard
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce

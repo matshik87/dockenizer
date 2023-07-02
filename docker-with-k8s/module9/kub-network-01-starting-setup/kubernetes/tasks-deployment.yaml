@@ -22,3 +22,10 @@ spec:
               value: tasks
             - name: AUTH_URL
               value: "auth-service.default"
+          volumeMounts:
+            - mountPath: /app/tasks
+              name: tasks-volume
+      volumes:
+        - name: tasks-volume
+          persistentVolumeClaim:
+            claimName: tasks-file-pvc
