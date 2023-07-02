@@ -16,4 +16,9 @@ spec:
     spec:
       containers:
         - name: users
-          image: users-app:1.0
+          image: users-app:2.0
+          env:
+            - name: AUTH_URL
+              value: localhost
+        - name: auth
+          image: auth-app:1.0
