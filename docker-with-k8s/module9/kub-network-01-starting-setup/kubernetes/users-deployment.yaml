@@ -19,6 +19,4 @@ spec:
           image: users-app:2.0
           env:
             - name: AUTH_URL
-              value: localhost
-        - name: auth
-          image: auth-app:1.0
+              value: "auth-service.default"
