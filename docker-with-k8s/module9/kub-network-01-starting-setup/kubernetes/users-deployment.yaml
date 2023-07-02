@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: users-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: users
+      type: backend
+  template:
+    metadata:
+      labels:
+        app: users
+        type: backend
+    spec:
+      containers:
+        - name: users
+          image: users-app:1.0
