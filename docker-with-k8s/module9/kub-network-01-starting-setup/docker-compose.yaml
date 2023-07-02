@@ -5,9 +5,11 @@ services:
     image: auth-app:1.0
   users:
     build: ./users-api
-    image: users-app:1.0
+    image: users-app:2.0
     ports:
       - "8080:8080"
+    environment:
+      - "AUTH_URL=auth"
   tasks:
     build: ./tasks-api
     image: tasks-app:1.0
